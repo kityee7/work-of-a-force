@@ -69,6 +69,9 @@ svg .sm{font-size:16px;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}sv
 .bin{border:2px solid var(--line);border-radius:10px;background:#fff;margin:0 0 8px;overflow:hidden}.bin b{display:block;padding:6px 12px}.bin p{margin:0;padding:8px 12px;min-height:42px}
 .fb.P{background:var(--goodbg);color:var(--good)}.fb.N{background:var(--badbg);color:var(--bad)}.fb.Z{background:#efeafd;color:#40299c}
 .guess button{font-size:1.15rem;min-height:60px}.guess small{font-size:.85rem}
+.eq{padding:0 0 8px;overflow:hidden}.eq .nm{display:block;background:var(--ink);color:#fff;font:700 1.05rem/1.3 "Atkinson Hyperlegible",Verdana,sans-serif;padding:7px 8px;margin-bottom:7px}.eq .wd{display:block;font:1rem/1.35 "Atkinson Hyperlegible",Verdana,sans-serif;padding:2px 10px 0}
+.sym{list-style:none;margin:0 0 16px;padding:0;background:#fff;border:2px solid var(--line);border-radius:10px}.sym li{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;padding:5px 12px}.sym li+li{border-top:1px solid var(--grid)}.sym .m{font-size:1.3rem}
+svg .xs{font-size:13px;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}
 </style>
 </head>
 <body>
@@ -98,6 +101,8 @@ let last=0;const frame=t=>{const dt=Math.min(.033,(t-(last||t))/1000);last=t;tic
 
 const press=(id,on)=>$(id).setAttribute('aria-pressed',!!on);
 
+const sb=(a,b)=>`<i>${a}</i>${b?`<sub>${b}</sub>`:''}`,card=(n,f,w='',z=1.35)=>`<div class="eq m" style="font-size:${z}rem"><b class="nm">${n}</b>${f}<span class="wd">${w}</span></div>`;
+const sym=L=>`<h2>What the symbols mean</h2><ul class="sym">${L.map(([s,n,c])=>`<li><span class="m" style="color:${c||'inherit'}">${s}</span><span>${n}</span></li>`).join('')}</ul>`;
 const CF='#1717c9',CP='#0a7a3c',CN='#c81e1e',CZ='#5b3fc4',CD='#d77a00';
 const kind=c=>c>.03?'P':c<-.03?'N':'Z',col={P:CP,N:CN,Z:CZ},sign={P:'d<i>U</i> &gt; 0',N:'d<i>U</i> &lt; 0',Z:'d<i>U</i> = 0'};
 const tsp=(a,b='')=>`<tspan class="it">${a}</tspan>${b?`<tspan dy="5" font-size="14">${b}</tspan>`:''}`;
@@ -177,7 +182,7 @@ function panel(){
  $('#bins').innerHTML=[['Z',sign.Z+' because <i>F</i> is perpendicular to d<i>r</i>',q=>q.k==='Z'&&!q.st],['Z',sign.Z+' because nothing moves',q=>q.st],['P',sign.P+' because <i>F</i> helps the motion',q=>q.k==='P'],['N',sign.N+' because <i>F</i> opposes the motion',q=>q.k==='N']].map(([k,t,f])=>`<div class="bin"><b class="${k}">${t}</b><p>${names(f)}</p></div>`).join('')}
 function go(j){i=j;s=seen[j]?(SC[j].st?0:.5):0;run=0;guess='';label='Situation: '+SC[i].n;panel();if(innerWidth<860)scrollTo(0,0)}
 function sceneTab(){
- VH=300;$('#panel').innerHTML='<div class="dots" id="dots"></div><div id="ask"></div><h2>What you have found</h2><div id="bins"></div>';
+ VH=300;$('#panel').innerHTML='<div class="dots" id="dots"></div><div id="ask"></div><h2>What you have found</h2><div id="bins"></div>'+sym(SY);
  const put=(x,y)=>{const a=SC[i];let b=1e9,z=s;for(let j=0;j<=100;j++){const p=a.at(j/100),e=Math.hypot(p[0]-x,p[1]-y);if(e<b){b=e;z=j/100}}s=z;return b};
  down=(x,y)=>{if(run||!seen[i]||SC[i].st)return false;const o=s;if(put(x,y)>75){s=o;return false}};move=put;up=()=>{};
  tick=dt=>{clock+=run?dt:0;if(run){run+=dt;const T=SC[i].st?2:2.8*(SC[i].slow||1);s=SC[i].st?0:Math.min(1,run/T);if(run>=T){run=0;seen[i]=1;if(!SC[i].st)s=.55;panel()}}sceneDraw()};
@@ -196,6 +201,7 @@ function turnDraw(){
  const v=mov?k*150:0;g+=`<rect x="42" y="262" width="316" height="28" rx="8" fill="#fff" ${PEN}/><rect x="${v<0?200+v:200}" y="266" width="${Math.abs(v)}" height="20" fill="${v<0?CN:CP}"/><path d="M200 257V295" stroke="#14213d" stroke-width="3"/>`+(Math.abs(v)<5?`<circle cx="200" cy="276" r="7" fill="${CZ}"/>`:'')+txt(20,276,'−')+txt(380,276,'+')+txt(v>1?121:279,276,'d'+tsp('U'),'');
  show(g)}
 const ang=[0,45,90,135,180];
+const SY=[['d<i>U</i>','A small amount of work'],[sb('U'),'Work done in total'],[sb('F'),'Force',CF],['d<i>r</i>','Small displacement',CD],[sb('θ'),'Angle between <i>F</i> and d<i>r</i>'],[sb('W'),'Weight'],[sb('N'),'Normal force'],[sb('T'),'Tension in the rope'],[sb('F','f'),'Friction force'],[sb('F','g'),'Force of gravity']];
 function turnText(){
  const k=Math.cos(th),q=kind(mov?k:0),D=Math.round(th*180/PI);
  $('#eq').innerHTML=eq(k,mov);$('#ang').textContent='θ = '+D+'°';
@@ -204,7 +210,7 @@ function turnText(){
  if(q==='Z')way[mov?0:1]=1;$$('#ways li').forEach((l,j)=>l.className=way[j]?'yes':'')}
 function turnTab(){
  VH=300;label='A box moving to the right with a force arrow that can be turned';
- $('#panel').innerHTML=`<p class="lead"><b>Drag the tip of the blue arrow.</b> The box keeps moving to the right. Can you make d<i>U</i> = 0?</p><div class="eq m" id="eq" style="font-size:1.45rem"></div><p id="ang" class="m" style="text-align:center;font-style:italic"></p><p class="say" id="say"></p><div class="seg">${ang.map(a=>`<button data-a="${a}">${a}°</button>`).join('')}</div><div class="seg"><button id="mv">Stop the box</button></div><h2>Two ways to get ${'d<i>U</i> = 0'}</h2><ul class="ways" id="ways"><li>Turn the force until it is perpendicular to d<i>r</i>.</li><li>Take the displacement away. Stop the box.</li></ul>`;
+ $('#panel').innerHTML=`<p class="lead"><b>Drag the tip of the blue arrow.</b> The box keeps moving to the right. Can you make d<i>U</i> = 0?</p>${card('Work of a Force','<span id="eq"></span>','small work = force × cos of the angle × small displacement',1.45)}<p id="ang" class="m" style="text-align:center;font-style:italic"></p><p class="say" id="say"></p><div class="seg">${ang.map(a=>`<button data-a="${a}">${a}°</button>`).join('')}</div><div class="seg"><button id="mv">Stop the box</button></div><h2>Two ways to get ${'d<i>U</i> = 0'}</h2><ul class="ways" id="ways"><li>Turn the force until it is perpendicular to d<i>r</i>.</li><li>Take the displacement away. Stop the box.</li></ul>${sym(SY)}`;
  $$('[data-a]').forEach(b=>b.onclick=()=>{th=b.dataset.a*PI/180;turnText()});$('#mv').onclick=()=>{mov=!mov;turnText()};
  const aim=(x,y)=>{th=lim(Math.atan2(178-y,x-200),-PI,PI);if(th<0)th=x>200?0:PI;for(const a of ang)if(Math.abs(th-a*PI/180)<.05)th=a*PI/180;turnText()};
  down=(x,y)=>{if(y>205||Math.hypot(x-200,y-178)<28)return false;aim(x,y)};move=aim;up=()=>{};
