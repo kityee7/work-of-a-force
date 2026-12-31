@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work of a Force</title>
+<meta name="description" content="Turn a force and see when it does work. Ten situations on dU = F cos θ dr. Dynamics, Chapter 4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--soft:#50607f;--red:#d90f0f;--blue:#1717c9;--page:#e9f0fa;--grid:#d5e3f5;--line:#a9bbd6;--peach:#fde6d3;--good:#0a6b35;--goodbg:#dff5e7;--badbg:#fde3e3;--bad:#a80d0d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif}
+header{padding:10px 16px 6px;max-width:1160px;margin:auto}
+h1{font-size:1.12rem;line-height:1.2;margin:0;color:var(--blue)}
+nav{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:2px solid var(--blue)}
+nav div{display:grid;grid-template-columns:repeat(2,1fr);max-width:1160px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+nav button{min-height:52px;border:0;background:none;font-weight:700;padding:0 2px;border-radius:8px 8px 0 0}
+nav button[aria-selected=true]{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+main{max-width:1160px;margin:auto;display:grid}
+.fig{background:#fff;border-bottom:1px solid var(--line);position:relative}
+.fig svg{display:block;width:100%;height:auto;max-height:52vh;user-select:none;-webkit-user-select:none}
+.panel{padding:14px 16px 40px;min-width:0}
+.panel h2{font-size:1.25rem;line-height:1.3;margin:0 0 10px}
+.panel p{margin:0 0 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.btn{flex:1 1 0;min-height:52px;min-width:52px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.m,i{font-family:"STIX Two Text",Cambria,Georgia,serif}
+.m{font-size:1.18em}
+sub{font-size:.7em;line-height:0}
+.fb{padding:12px;border-radius:4px;margin:0 0 12px}
+.fb:empty{display:none}
+.fb.good{background:var(--goodbg);color:var(--good)}.fb.bad{background:var(--badbg);color:var(--bad)}.fb.info{background:var(--peach)}
+.fb div+div{margin-top:6px}
+footer{max-width:1160px;margin:auto;padding:0 16px 28px;color:var(--soft);font-size:1rem}
+svg text{font-family:"STIX Two Text",Cambria,Georgia,serif;font-size:21px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+@media(min-width:860px){
+ header{padding:22px 24px 14px}h1{font-size:1.9rem}
+ main{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);gap:28px;padding:24px;align-items:start}
+ .fig{border:1px solid var(--line);position:sticky;top:78px}.fig svg{max-height:calc(100vh - 110px)}
+ .panel{padding:0}
+}
+@media(max-height:480px) and (orientation:landscape) and (max-width:859px){
+ main{grid-template-columns:1fr 1fr}.fig{position:sticky;top:54px;align-self:start}.fig svg{max-height:calc(100vh - 56px)}nav button{min-height:46px}
+}
+.r{color:var(--red)}.b{color:var(--blue)}
+svg .it{font-style:italic}svg .tr{fill:var(--red)}svg .tb{fill:var(--blue)}
+.seg{margin-bottom:10px}
+.wide{width:100%;margin-bottom:12px}
+[hidden]{display:none!important}
+.fig{line-height:0}#touch{position:absolute;inset:0;touch-action:none;cursor:grab}
+.seg button{font-weight:700}.seg small{display:block;font-weight:400;font-size:.9rem;line-height:1.2}
+.lead{font-size:1.15rem}
+svg .sm{font-size:16px;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}svg text.wh{fill:#fff;stroke:none}
+.eq{background:#fff;border:2px solid var(--line);border-radius:10px;text-align:center;font-size:1.6rem;padding:8px;margin:0 0 12px;line-height:1.3}
+.eq .p,.pos{color:#0a7a3c}.eq .n,.neg{color:#c81e1e}.eq .z,.zer{color:#5b3fc4}
+.say{min-height:3.2em}
+.ways{list-style:none;padding:0;margin:0 0 14px}.ways li{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px 10px 48px;margin-bottom:8px;position:relative}
+.ways li:before{content:"?";position:absolute;left:11px;top:9px;width:27px;height:27px;line-height:27px;border-radius:50%;text-align:center;font-weight:700;background:var(--line);color:#fff}
+.ways .yes{border-color:#5b3fc4;background:#efeafd}.ways .yes:before{content:"✓";background:#5b3fc4}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0 0 12px}.dots button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:0;font-weight:700}
+.dots [aria-current=true]{outline:3px solid var(--ink);outline-offset:1px}
+.dots .P,.bin .P{background:#0a7a3c;color:#fff;border-color:#0a7a3c}.dots .N,.bin .N{background:#c81e1e;color:#fff;border-color:#c81e1e}.dots .Z,.bin .Z{background:#5b3fc4;color:#fff;border-color:#5b3fc4}
+.bin{border:2px solid var(--line);border-radius:10px;background:#fff;margin:0 0 8px;overflow:hidden}.bin b{display:block;padding:6px 12px}.bin p{margin:0;padding:8px 12px;min-height:42px}
+.fb.P{background:var(--goodbg);color:var(--good)}.fb.N{background:var(--badbg);color:var(--bad)}.fb.Z{background:#efeafd;color:#40299c}
+.guess button{font-size:1.15rem;min-height:60px}.guess small{font-size:.85rem}
+</style>
+</head>
+<body>
+<header><h1>Work of a Force</h1></header>
+<nav><div role="tablist" aria-label="Activities">
+<button role="tab" data-t="turn">Turn the force</button><button role="tab" data-t="cases">Situations</button>
+</div></nav>
+<main><div class="fig" id="fig"></div><section class="panel" id="panel"></section></main>
+<footer>Dynamics by SaraLKY. Chapter 4: work of a force.</footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PI=Math.PI,lim=(x,a,b)=>Math.min(b,Math.max(a,x)),sm=x=>x*x*(3-2*x);
+const m=s=>`<span class="m">${s}</span>`,PEN='stroke="#14213d" stroke-width="2"';
+const txt=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
+const VW=400;let VH=290,label='';
+$('#fig').innerHTML='<div id="art"></div><div id="touch"></div>';
+const show=b=>$('#art').innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${label}">${b}</svg>`;
+// finger or mouse position in drawing units
+const where=e=>{const s=$('#art svg'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return[p.x,p.y]};
+let down=()=>false,move=()=>{},up=()=>{},held=false;
+$('#touch').addEventListener('pointerdown',e=>{held=down(...where(e))!==false;if(held)$('#touch').setPointerCapture(e.pointerId)});
+$('#touch').addEventListener('pointermove',e=>{if(held)move(...where(e))});
+['pointerup','pointercancel'].forEach(t=>$('#touch').addEventListener(t,()=>{if(held){held=false;up()}}));
+let tick=()=>{},tab='';
+let last=0;const frame=t=>{const dt=Math.min(.033,(t-(last||t))/1000);last=t;tick(dt);requestAnimationFrame(frame)};
+
+const press=(id,on)=>$(id).setAttribute('aria-pressed',!!on);
+
+const CF='#1717c9',CP='#0a7a3c',CN='#c81e1e',CZ='#5b3fc4',CD='#d77a00';
+const kind=c=>c>.03?'P':c<-.03?'N':'Z',col={P:CP,N:CN,Z:CZ},sign={P:'d<i>U</i> &gt; 0',N:'d<i>U</i> &lt; 0',Z:'d<i>U</i> = 0'};
+const tsp=(a,b='')=>`<tspan class="it">${a}</tspan>${b?`<tspan dy="5" font-size="14">${b}</tspan>`:''}`;
+function arrow(x,y,ux,uy,L,c,w=6){const X=x+ux*L,Y=y+uy*L,h=Math.min(16,L*.6),px=-uy,py=ux;return `<path d="M${x} ${y}L${X-ux*h*.8} ${Y-uy*h*.8}" stroke="${c}" stroke-width="${w}"/><path d="M${X} ${Y}L${X-ux*h+px*h*.55} ${Y-uy*h+py*h*.55}L${X-ux*h-px*h*.55} ${Y-uy*h-py*h*.55}Z" fill="${c}"/>`}
+// the force F, the small displacement dr, the angle between them and the part F cos(theta) along dr
+function vectors(x,y,u,d,L,name,moving=true,D=64){
+ let s='';const k=u[0]*d[0]+u[1]*d[1],q=kind(moving?k:0);
+ if(moving){
+  s+=arrow(x,y,d[0],d[1],D,CD,4)+txt(x+d[0]*(D+16),y+d[1]*(D+16),'d'+tsp('r'));
+  if(q==='Z'){const a=15;s+=`<path d="M${x+d[0]*a} ${y+d[1]*a}l${u[0]*a} ${u[1]*a}L${x+u[0]*a} ${y+u[1]*a}" fill="none" stroke="${CZ}" stroke-width="3.5"/>`}
+  else{const c=L*k,z=(d[0]*u[1]-d[1]*u[0])>.01?-1:1,ox=-d[1]*z*12,oy=d[0]*z*12,ex=x+d[0]*c+ox,ey=y+d[1]*c+oy;s+=`<path d="M${x+u[0]*L} ${y+u[1]*L}L${ex} ${ey}" stroke="${col[q]}" stroke-width="2" stroke-dasharray="4 5"/>`+arrow(x+ox,y+oy,d[0]*Math.sign(k),d[1]*Math.sign(k),Math.abs(c),col[q],8);
+   if(Math.abs(k)<.985){const r=27,a0=Math.atan2(d[1],d[0]),a1=Math.atan2(u[1],u[0]);let g=a1-a0;while(g>PI)g-=2*PI;while(g<-PI)g+=2*PI;const am=a0+g/2;s+=`<path d="M${x+r*Math.cos(a0)} ${y+r*Math.sin(a0)}A${r} ${r} 0 0 ${g>0?1:0} ${x+r*Math.cos(a1)} ${y+r*Math.sin(a1)}" fill="none" stroke="#14213d" stroke-width="2"/>`+txt(x+(r+13)*Math.cos(am),y+(r+13)*Math.sin(am),tsp('θ'))}}}
+ return s+arrow(x,y,u[0],u[1],L,CF,5)+txt(x+u[0]*(L+15),y+u[1]*(L+15),name)}
+const eq=(k,moving)=>{const q=kind(moving?k:0),c={P:'p',N:'n',Z:'z'}[q];return `d<i>U</i> = <i>F</i> <span class="${moving?c:''}">cos <i>θ</i></span> <span class="${moving?'':'z'}">d<i>r</i></span> <span class="${c}">${q==='P'?'is positive':q==='N'?'is negative':'= 0'}</span>`};
+
+// ---------- people and things ----------
+function man(x,y,hx,hy,o={}){const w=o.walk?Math.sin(o.walk)*13:9,l=o.lean||0,sx=x+l,sy=y-62;
+ return `<g fill="none" stroke="#14213d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M${x} ${y-34}L${x+w} ${y-2}M${x} ${y-34}L${x-w} ${y-2}"/><path d="M${x} ${y-34}L${sx} ${sy}" stroke="${o.c||'#d14fb0'}" stroke-width="16"/><path d="M${sx} ${sy+2}L${hx} ${hy}"/>${o.h2?`<path d="M${sx} ${sy+2}L${o.h2[0]} ${o.h2[1]}"/>`:''}</g><circle cx="${sx+l*.4}" cy="${sy-22}" r="13" fill="#ffd9b0" ${PEN}/><circle cx="${sx+l*.4+(o.face||1)*5}" cy="${sy-24}" r="2"/>${o.sweat?[0,1,2].map(i=>{const t=(o.sweat*1.6+i/3)%1;return `<path d="M${sx-14-t*14} ${sy-34+i*9+t*8}q-4 6 0 8q4 -2 0 -8" fill="#39a7e8"/>`}).join(''):''}`}
+const box=(x,y,a=0,c='#f0a63a',w=46,h=36)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="3" fill="${c}" ${PEN}/><path d="M${-w/2} ${-h/6}H${w/2}M0 ${-h/2}V${-h/6}" stroke="#14213d" stroke-width="1.5"/></g>`;
+const sky=(c='#e4f1fb',g='#cfd9e6',y=236)=>`<rect width="400" height="300" fill="${c}"/><path d="M0 ${y}H400V300H0Z" fill="${g}"/><path d="M0 ${y}H400" stroke="#14213d" stroke-width="3"/>`;
+
+// ---------- situations. at(s) gives the position, F(s) gives the direction of the force ----------
+const line=(a,b)=>s=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s];
+const SL=Math.atan2(128,235),slide=s=>{const x=66+250*s;return[x,64+150*(1-Math.cos(PI*Math.min(1,s*1.02)))/2]};
+const SC=[
+ {k:'P',n:'Pulling a suitcase',f:tsp('F'),q:'The pull <i>F</i> from the handle. Does it do work on the suitcase?',at:line([60,204],[232,204]),F:()=>[Math.cos(.72),-Math.sin(.72)],L:78,
+  w:'<b>Positive work.</b> Part of <i>F</i> points the same way as the motion. That part does the work.',
+  d:(s,[x,y],t)=>sky()+`<path d="M${x+14} ${y-18}L${x+76} ${y-54}" stroke="#14213d" stroke-width="4"/>`+man(x+104,236,x+76,y-54,{walk:t*7})+`<rect x="${x-24}" y="${y-20}" width="44" height="44" rx="6" fill="#2f9e8f" ${PEN}/><circle cx="${x-15}" cy="${y+28}" r="5"/><circle cx="${x+12}" cy="${y+28}" r="5"/>`},
+ {k:'Z',n:'Carrying a tray',f:tsp('F'),q:'The waiter walks at a steady speed. The hand pushes the tray up with <i>F</i>. Does <i>F</i> do work on the tray?',at:line([78,128],[270,128]),F:()=>[0,-1],L:74,
+  w:'<b>Zero work.</b> <i>F</i> points up. The tray moves sideways. They are perpendicular, and no part of <i>F</i> points along the motion.',
+  d:(s,[x,y],t)=>sky('#fdf0dc','#e2c9a4')+man(x-34,236,x-2,y+8,{walk:t*7,c:'#14213d'})+`<path d="M${x-32} ${y+4}H${x+32}" stroke="#7c8aa5" stroke-width="7" stroke-linecap="round"/><path d="M${x-22} ${y}q3 -20 14 -20t14 20Z" fill="#f0a63a" ${PEN}/><path d="M${x+13} ${y}v-18h12v18Z" fill="#fff" ${PEN}/>`},
+ {k:'N',n:'Crane lifting a pipe',f:tsp('W'),q:'The crane lifts the pipe. Look at the weight <i>W</i>. Does it do work on the pipe?',at:line([236,212],[236,104]),F:()=>[0,1],L:62,
+  w:'<b>Negative work.</b> The weight pulls down but the pipe moves up. The weight works against the motion.',
+  d:(s,[x,y])=>sky()+`<path d="M70 236L${x} 24M92 236L${x} 24" stroke="#d99a00" stroke-width="7"/><path d="M78 214l24 0M96 184l20 0M122 144l16 0M150 106l12 0" stroke="#d99a00" stroke-width="4"/><rect x="40" y="206" width="78" height="30" rx="4" fill="#f7b500" ${PEN}/><circle cx="56" cy="238" r="10"/><circle cx="102" cy="238" r="10"/><path d="M${x} 24V${y-34}L${x-44} ${y-8}M${x} ${y-34}L${x+44} ${y-8}" fill="none" stroke="#14213d" stroke-width="2.5"/><rect x="${x-60}" y="${y-10}" width="120" height="20" rx="9" fill="#8f9bb0" ${PEN}/>`},
+ {k:'Z',st:1,n:'Pushing a wall',f:tsp('F'),q:'He pushes the wall with all his strength. It stays still. Does <i>F</i> do work on the wall?',at:()=>[262,166],F:()=>[1,0],L:74,
+  w:'<b>Zero work.</b> The force is big, but the wall does not move. With no displacement, d<i>r</i> = 0.',
+  d:(s,[x,y],t,go)=>{const j=go?Math.sin(t*50)*1.2:0;return sky()+`<rect x="262" y="40" width="96" height="196" fill="#c9705a" ${PEN}/><path d="${[0,1,2,3,4,5,6].map(i=>`M262 ${64+i*28}H358M${i%2?294:310} ${36+i*28+(i?0:4)}V${64+i*28}`).join('')}" stroke="#8a4636" stroke-width="2"/>`+man(214+j,236,260,y,{lean:16,sweat:go?t:0,h2:[260,y+16]})}},
+ {k:'Z',n:'Rope of a swing',f:tsp('T'),q:'The rope pulls with tension <i>T</i> as the swing moves. Does <i>T</i> do work on the child?',at:s=>{const a=-.9+1.8*s;return[200+176*Math.sin(a),28+176*Math.cos(a)]},F:s=>{const a=-.9+1.8*s;return[-Math.sin(a),-Math.cos(a)]},L:78,
+  w:'<b>Zero work.</b> The rope points to the centre. The child moves along the circle. The two are perpendicular at every point.',
+  d:(s,[x,y])=>sky('#e4f1fb','#a5d68f',252)+`<path d="M90 252L128 22M310 252L272 22M112 24H288" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round"/><path d="M200 28L${x} ${y}" stroke="#14213d" stroke-width="3"/><g transform="translate(${x} ${y}) rotate(${-(-.9+1.8*s)*57.3})"><path d="M-18 6H18" stroke="#8a5a2b" stroke-width="7"/><path d="M-4 0V-26" stroke="#d14fb0" stroke-width="15" stroke-linecap="round"/><path d="M-2 2L18 4L22 24" fill="none" stroke="#14213d" stroke-width="6" stroke-linecap="round"/><circle cx="-4" cy="-44" r="12" fill="#ffd9b0" ${PEN}/></g>`},
+ {k:'P',n:'Water slide',f:tsp('W'),q:'The boy slides down. Look at his weight <i>W</i>. Does it do work on him?',at:slide,F:()=>[0,1],L:66,
+  w:'<b>Positive work.</b> The weight pulls down and the boy is going down. The steeper the slide, the better they line up.',
+  d:(s,[x,y])=>{let p='';for(let i=0;i<=30;i++){const q=slide(i/30);p+=(i?'L':'M')+q[0].toFixed(1)+' '+(q[1]+17).toFixed(1)}return sky('#e4f1fb','#7cc6ea',246)+`<path d="M52 246V82M84 246V88" stroke="#8a5a2b" stroke-width="6"/><path d="${p}" fill="none" stroke="#14213d" stroke-width="14" stroke-linecap="round"/><path d="${p}" fill="none" stroke="#f7b500" stroke-width="9" stroke-linecap="round"/><path d="M${x-14} ${y+4}L${x+16} ${y+8}" stroke="#14213d" stroke-width="7" stroke-linecap="round"/><path d="M${x-12} ${y+3}L${x-14} ${y-18}" stroke="#d14fb0" stroke-width="15" stroke-linecap="round"/><circle cx="${x-14}" cy="${y-36}" r="12" fill="#ffd9b0" ${PEN}/>`}},
+ {k:'N',n:'Friction on a box',f:tsp('F','f'),q:'The box slides on a rough floor and slows down. Look at the friction. Does it do work on the box?',at:s=>[70+210*(1-(1-s)**2),216],F:()=>[-1,0],L:62,
+  w:'<b>Negative work.</b> Friction points backward while the box moves forward. It takes energy away from the box.',
+  d:(s,[x,y])=>sky('#fdf0dc','#d9b98c')+`<path d="${Array.from({length:20},(_,i)=>`M${i*21+4} 240l8 8`).join('')}" stroke="#8a5a2b" stroke-width="2.5"/>`+box(x,y-2)},
+ {k:'Z',n:'Normal force on a slope',f:tsp('N'),q:'The box slides down. The slope pushes it with the normal force <i>N</i>. Does <i>N</i> do work on the box?',at:line([84,85],[290,197]),F:()=>[Math.sin(SL),-Math.cos(SL)],L:72,
+  w:'<b>Zero work.</b> <i>N</i> is always perpendicular to the surface. The box moves along the surface.',
+  d:(s,[x,y])=>`<rect width="400" height="300" fill="#e4f1fb"/><path d="M30 ${75.5}L${30+235*1.44} ${75.5+128*1.44}H30Z" fill="#cfd9e6" ${PEN}/><path d="M0 260H400V300H0Z" fill="#b9c6d8"/>`+box(x,y,SL*57.3)},
+ {k:'Z',st:1,n:'Holding a barbell',f:tsp('F'),q:'She holds the barbell still above her head. Does her push <i>F</i> do work on the barbell now?',at:()=>[200,112],F:()=>[0,-1],L:74,
+  w:'<b>Zero work.</b> The barbell is not moving, and d<i>r</i> = 0. Her muscles get tired, but no work is done on the barbell.',
+  d:(s,[x,y],t,go)=>{const j=go?Math.sin(t*45)*1.3:0;return sky('#fdf0dc','#c9b8e8')+man(200,236,174,y+j,{h2:[226,y+j],sweat:go?t:0,c:'#2f9e8f'})+`<path d="M104 ${y+j}H296" stroke="#5b6880" stroke-width="6"/>${[104,122,278,296].map((q,i)=>`<rect x="${q-7}" y="${y-(i%3?30:22)+j}" width="14" height="${i%3?60:44}" rx="4" fill="#14213d"/>`).join('')}`}},
+ {k:'Z',n:'Satellite in orbit',f:tsp('F','g'),q:'Gravity pulls the satellite as it goes round in a circle. Does gravity do work on it?',at:s=>[200+96*Math.sin(2*PI*s),132-96*Math.cos(2*PI*s)],F:s=>[-Math.sin(2*PI*s),Math.cos(2*PI*s)],L:52,slow:1.7,
+  w:'<b>Zero work.</b> Gravity points to the centre. The satellite moves along the circle. In a circular orbit the speed never changes.',
+  d:(s,[x,y])=>`<rect width="400" height="300" fill="#1d2b52"/>${Array.from({length:26},(_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*61)%300}" r="1.6" fill="#fff"/>`).join('')}<circle cx="200" cy="132" r="96" fill="none" stroke="#8fa3d6" stroke-dasharray="4 7" stroke-width="2"/><circle cx="200" cy="132" r="36" fill="#39a7e8" ${PEN}/><path transform="translate(0 -18)" d="M176 136q14 -16 26 -6t18 0q4 16 -14 16t-30 -10M190 170q14 -8 24 2l-10 10Z" fill="#4db36a"/><g transform="translate(${x} ${y}) rotate(${s*360})"><rect x="-34" y="-7" width="22" height="14" fill="#7fb0ff" ${PEN}/><rect x="12" y="-7" width="22" height="14" fill="#7fb0ff" ${PEN}/><rect x="-11" y="-11" width="22" height="22" rx="3" fill="#fff" ${PEN}/></g>`}];
+let i=0,s=0,run=0,clock=0,guess='',seen={};
+// centre-zero bar: total work so far
+const total=(a,b)=>{let u=0;for(let j=0;j<60;j++){const p=a.at(b*j/60),q=a.at(b*(j+1)/60),f=a.F(b*(j+.5)/60);u+=(q[0]-p[0])*f[0]+(q[1]-p[1])*f[1]}return Math.abs(u)<1?0:u};
+const bar=v=>{const w=lim(v,-1,1)*150;return `<rect x="42" y="264" width="316" height="28" rx="8" fill="#fff" ${PEN}/><rect x="${w<0?200+w:200}" y="268" width="${Math.abs(w)}" height="20" fill="${w<0?CN:CP}"/><path d="M200 259V297" stroke="#14213d" stroke-width="3"/>`+(Math.abs(w)<2?`<circle cx="200" cy="278" r="7" fill="${CZ}"/>`:'')+txt(20,278,'−')+txt(380,278,'+')+(w<=1?txt(279,278,'work done, '+tsp('U'),'sm'):txt(121,278,'work done, '+tsp('U'),'sm'))};
+function sceneDraw(){
+ const a=SC[i],p=a.at(s),b=a.at(Math.min(1,s+.01)),c=a.at(Math.max(0,s-.01));let d=[b[0]-c[0],b[1]-c[1]];const n=Math.hypot(...d)||1;d=[d[0]/n,d[1]/n];
+ const u=a.F(s),done=seen[i];let g=a.d(s,p,clock,run>0);
+ if(!a.st&&(done||run)){for(let j=1;j<=12;j++){const q=j/13;if(q<s){const e=a.at(q);g+=`<circle cx="${e[0]}" cy="${e[1]}" r="4.5" fill="${col[a.k]}" stroke="#fff" stroke-width="1.5"/>`}}}
+ g+=(run||done)?vectors(p[0],p[1],u,d,a.L,a.f,!a.st):arrow(p[0],p[1],u[0],u[1],a.L,CF,5)+txt(p[0]+u[0]*(a.L+15),p[1]+u[1]*(a.L+15),a.f);
+ if(a.st&&done&&!run)g+=`<rect x="10" y="10" width="92" height="32" rx="8" fill="#fff" stroke="${CZ}" stroke-width="3"/>`+txt(56,26,'d'+tsp('r')+' = 0');
+ show(g+(run||done?bar(total(a,s)/170):''))}
+const last10=()=>Object.keys(seen).length;
+function panel(){
+ const a=SC[i],done=seen[i]&&!run;
+ $('#dots').innerHTML=SC.map((q,j)=>`<button data-j="${j}" class="${seen[j]?q.k:''}" aria-current="${j===i}" aria-label="Situation ${j+1}">${j+1}</button>`).join('');
+ $$('#dots button').forEach(b=>b.onclick=()=>go(+b.dataset.j));
+ $('#ask').innerHTML=`<h2>${a.n}</h2><p class="say">${a.q}</p>`+(done?`<div class="fb ${a.k}" role="status">${a.w}</div>${guess&&guess!==a.k?`<p>You guessed ${sign[guess]}. ${a.st?'Look for the displacement first.':'Look at <i>F</i> and d<i>r</i> again.'} ${a.st?'':'Drag the object to replay it.'}</p>`:a.st?'':'<p>Drag the object to replay it.</p>'}<button class="btn wide" id="nx" style="background:var(--ink);color:#fff;font-weight:700">${last10()===10?'Go round again':'Next situation'}</button>`
+  :`<div class="seg guess">${[['P','d<i>U</i> &gt; 0','positive'],['Z','d<i>U</i> = 0','zero'],['N','d<i>U</i> &lt; 0','negative']].map(([k,t,w])=>`<button data-k="${k}" ${run?'disabled':''} aria-pressed="${run&&guess===k}">${t}<small>${w}</small></button>`).join('')}</div>`);
+ $$('[data-k]').forEach(b=>b.onclick=()=>{guess=b.dataset.k;s=0;run=.001;panel()});
+ if(done)$('#nx').onclick=()=>{let j=i;do j=(j+1)%10;while(last10()<10&&seen[j]);go(j)};
+ const names=f=>SC.filter((q,j)=>seen[j]&&f(q)).map(q=>q.n).join(', ')||'<span style="color:var(--soft)">Nothing yet</span>';
+ $('#bins').innerHTML=[['Z',sign.Z+' because <i>F</i> is perpendicular to d<i>r</i>',q=>q.k==='Z'&&!q.st],['Z',sign.Z+' because nothing moves',q=>q.st],['P',sign.P+' because <i>F</i> helps the motion',q=>q.k==='P'],['N',sign.N+' because <i>F</i> opposes the motion',q=>q.k==='N']].map(([k,t,f])=>`<div class="bin"><b class="${k}">${t}</b><p>${names(f)}</p></div>`).join('')}
+function go(j){i=j;s=seen[j]?(SC[j].st?0:.5):0;run=0;guess='';label='Situation: '+SC[i].n;panel();if(innerWidth<860)scrollTo(0,0)}
+function sceneTab(){
+ VH=300;$('#panel').innerHTML='<div class="dots" id="dots"></div><div id="ask"></div><h2>What you have found</h2><div id="bins"></div>';
+ const put=(x,y)=>{const a=SC[i];let b=1e9,z=s;for(let j=0;j<=100;j++){const p=a.at(j/100),e=Math.hypot(p[0]-x,p[1]-y);if(e<b){b=e;z=j/100}}s=z;return b};
+ down=(x,y)=>{if(run||!seen[i]||SC[i].st)return false;const o=s;if(put(x,y)>75){s=o;return false}};move=put;up=()=>{};
+ tick=dt=>{clock+=run?dt:0;if(run){run+=dt;const T=SC[i].st?2:2.8*(SC[i].slow||1);s=SC[i].st?0:Math.min(1,run/T);if(run>=T){run=0;seen[i]=1;if(!SC[i].st)s=.55;panel()}}sceneDraw()};
+ go(i)}
+
+// ---------- turn the force ----------
+let th=.7,mov=true,roll=0,way=[0,0];
+function turnDraw(){
+ const x=200,y=178,k=Math.cos(th),L=112;let g=`<rect width="400" height="300" fill="#e4f1fb"/><path d="M0 212H400V300H0Z" fill="#cbe6f5"/><path d="M0 212H400" stroke="#14213d" stroke-width="3"/>`;
+ for(let j=-1;j<7;j++){const q=j*70-roll%70;g+=`<path d="M${q} 226l24 0M${q+36} 240l18 0" stroke="#8fc3de" stroke-width="4" stroke-linecap="round"/>`}
+ g+=box(x,y+8,0,'#f0a63a',74,50);
+ g+=vectors(x,y,[k,-Math.sin(th)],[1,0],L,tsp('F'),mov,140);
+ const hx=x+k*L,hy=y-Math.sin(th)*L;g+=`<circle cx="${hx}" cy="${hy}" r="19" fill="#1717c9" opacity=".16" stroke="#1717c9" stroke-width="2"/>`;
+ if(mov&&kind(k)!=='Z')g+=txt(x+k*L/2+(k>0?8:-8),y+33,`${tsp('F')} cos ${tsp('θ')}`);
+ if(!mov)g+=txt(330,190,'d'+tsp('r')+' = 0');
+ const v=mov?k*150:0;g+=`<rect x="42" y="262" width="316" height="28" rx="8" fill="#fff" ${PEN}/><rect x="${v<0?200+v:200}" y="266" width="${Math.abs(v)}" height="20" fill="${v<0?CN:CP}"/><path d="M200 257V295" stroke="#14213d" stroke-width="3"/>`+(Math.abs(v)<5?`<circle cx="200" cy="276" r="7" fill="${CZ}"/>`:'')+txt(20,276,'−')+txt(380,276,'+')+txt(v>1?121:279,276,'d'+tsp('U'),'');
+ show(g)}
+const ang=[0,45,90,135,180];
+function turnText(){
+ const k=Math.cos(th),q=kind(mov?k:0),D=Math.round(th*180/PI);
+ $('#eq').innerHTML=eq(k,mov);$('#ang').textContent='θ = '+D+'°';
+ $('#say').innerHTML=!mov?'The box is not moving. The force can point anywhere, but it does no work.':q==='Z'?'<b class="zer"><i>F</i> is perpendicular to d<i>r</i>.</b> No part of the force points along the motion.':q==='P'?(D<3?'<b class="pos">All of <i>F</i> helps the motion.</b> This is the most work the force can do.':'<b class="pos">Part of <i>F</i> helps the motion.</b> Only that part does work.'):(D>177?'<b class="neg">All of <i>F</i> is against the motion.</b> Friction works like this.':'<b class="neg">Part of <i>F</i> is against the motion.</b> The work is negative.');
+ $$('[data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===D));press('#mv',!mov);
+ if(q==='Z')way[mov?0:1]=1;$$('#ways li').forEach((l,j)=>l.className=way[j]?'yes':'')}
+function turnTab(){
+ VH=300;label='A box moving to the right with a force arrow that can be turned';
+ $('#panel').innerHTML=`<p class="lead"><b>Drag the tip of the blue arrow.</b> The box keeps moving to the right. Can you make d<i>U</i> = 0?</p><div class="eq m" id="eq" style="font-size:1.45rem"></div><p id="ang" class="m" style="text-align:center;font-style:italic"></p><p class="say" id="say"></p><div class="seg">${ang.map(a=>`<button data-a="${a}">${a}°</button>`).join('')}</div><div class="seg"><button id="mv">Stop the box</button></div><h2>Two ways to get ${'d<i>U</i> = 0'}</h2><ul class="ways" id="ways"><li>Turn the force until it is perpendicular to d<i>r</i>.</li><li>Take the displacement away. Stop the box.</li></ul>`;
+ $$('[data-a]').forEach(b=>b.onclick=()=>{th=b.dataset.a*PI/180;turnText()});$('#mv').onclick=()=>{mov=!mov;turnText()};
+ const aim=(x,y)=>{th=lim(Math.atan2(178-y,x-200),-PI,PI);if(th<0)th=x>200?0:PI;for(const a of ang)if(Math.abs(th-a*PI/180)<.05)th=a*PI/180;turnText()};
+ down=(x,y)=>{if(y>205||Math.hypot(x-200,y-178)<28)return false;aim(x,y)};move=aim;up=()=>{};
+ tick=dt=>{if(mov)roll+=dt*70;turnDraw()};turnText()}
+const TABS={turn:turnTab,cases:sceneTab};
+function start(t){tab=t;$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));TABS[t]();scrollTo(0,0);try{history.replaceState(null,'','#'+t)}catch(e){}}
+$$('nav button').forEach(b=>b.onclick=()=>start(b.dataset.t));
+start(location.hash==='#cases'?'cases':'turn');requestAnimationFrame(frame);
+</script>
+</body>
+</html>
